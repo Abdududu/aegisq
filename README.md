@@ -93,7 +93,7 @@ forge build
 npm install
 node scripts/deploy.mjs
 
-# Frontend: serve site/ with any static host
+# Frontend: serve docs/ with any static host
 npx serve docs
 ```
 
