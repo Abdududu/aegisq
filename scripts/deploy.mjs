@@ -115,10 +115,10 @@ async function main() {
   };
   writeFileSync("deployments/qms-testnet.json", JSON.stringify(deployment, null, 2));
   writeFileSync(
-    "site/config.js",
+    "docs/config.js",
     `window.AEGISQ_CONFIG = ${JSON.stringify(deployment, null, 2)};\n`
   );
-  console.log("Wrote deployments/qms-testnet.json and site/config.js");
+  console.log("Wrote deployments/qms-testnet.json and docs/config.js");
 }
 
 main().catch((err) => {

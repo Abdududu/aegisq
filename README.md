@@ -65,7 +65,7 @@ Owner ──► AegisAccountFactory ──CREATE2──► AegisAccount ──�
   policy enforcement (cap, allowlist, expiry, revocation), recovery flow and
   threshold, signer rotation, EIP-1271, batch execution, CREATE2 prediction.
 - `scripts/deploy.mjs` — reproducible testnet deployment + demo (ethers v6).
-- `site/` — static frontend, live chain reads, wallet connect, one-click
+- `docs/` — static frontend, live chain reads, wallet connect, one-click
   account creation on QMS Testnet.
 
 ## Security model and limits
@@ -94,7 +94,7 @@ npm install
 node scripts/deploy.mjs
 
 # Frontend: serve site/ with any static host
-npx serve site
+npx serve docs
 ```
 
 ## Why QMS
