@@ -2,7 +2,7 @@
 // Usage: npm run build && node scripts/deploy.mjs
 // Reads the testnet-only deployer key from .deployer.json (gitignored, 0600).
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { JsonRpcProvider, Wallet, ContractFactory, Contract, parseEther, formatEther } from "ethers";
+import { JsonRpcProvider, Wallet, NonceManager, ContractFactory, Contract, parseEther, formatEther } from "ethers";
 
 const RPC = process.env.QMS_RPC || "https://rpc.testnet.qms.finance";
 const CHAIN_ID = 19480n;
@@ -19,7 +19,9 @@ async function main() {
   const provider = new JsonRpcProvider(RPC);
   const network = await provider.getNetwork();
   if (network.chainId !== CHAIN_ID) throw new Error(`Wrong chain ${network.chainId}, expected ${CHAIN_ID}`);
-  const wallet = new Wallet(keyFile.privateKey, provider);
+  const baseWallet = new Wallet(keyFile.privateKey, provider);
+  const wallet = new NonceManager(baseWallet);
+  wallet.address = baseWallet.address;
   const balance = await provider.getBalance(wallet.address);
   console.log("Deployer", wallet.address, "balance", formatEther(balance), "QMS");
   if (balance === 0n) {
