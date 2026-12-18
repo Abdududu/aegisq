@@ -14,7 +14,7 @@ same address, same assets, same agent policies.
 
 > **Honest scope.** Live today: session-key policy enforcement, guardian
 > recovery, audit events, EIP-1271, CREATE2 counterfactual addresses, and the
-> signer-rotation mechanism — deployed and tested on QMS Testnet.
+> signer-rotation mechanism — 15/15 Foundry tests passing and a full local deployment rehearsal completed; QMS Testnet deployment addresses are recorded below once live.
 > **Not claimed:** post-quantum signatures themselves. The shipped verifier
 > is ECDSA-secp256k1. Building and benchmarking an audited PQ verifier with
 > the QMS team is a core goal of the Cohort II plan below.
@@ -128,7 +128,7 @@ QMS before mainnet, not token speculation.
 Built by [@NandaBoy21](https://x.com/NandaBoy21) ·
 [github.com/Abdududu](https://github.com/Abdududu) · Discord `nandaboy`.
 Prior shipping: QWAP testnet swap + liquidity, ASI Chain daily deploy/transfer
-automation, GenLayer agent quests, Flop testnet agent tooling, and multiple
+automation, Flop testnet agent tooling, and multiple
 live agent-operated products. Solo builder, publicly identifiable by handle.
 
 ## License
