@@ -1,0 +1,15 @@
+{
+  "name": "aegisq",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PQ-ready smart accounts for AI agents on QMS",
+  "scripts": {
+    "build": "forge build",
+    "test": "forge test -vv",
+    "deploy:testnet": "node scripts/deploy.mjs"
+  },
+  "devDependencies": {
+    "ethers": "^6.13.0"
+  }
+}

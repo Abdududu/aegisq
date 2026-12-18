@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AegisQ — PQ-ready smart accounts for AI agents on QMS</title>
+<meta name="description" content="AegisQ gives AI agents narrowly-scoped session keys on QMS: spend caps, allowlists, expiry, instant revocation, guardian recovery, and a signer-rotation path to post-quantum signatures.">
+<style>
+  :root{--bg:#070b14;--panel:#0d1424;--panel2:#111a30;--line:#1e2a47;--text:#e8eefc;--muted:#93a4c7;--accent:#5eead4;--accent2:#818cf8;--warn:#fbbf24;--radius:16px}
+  *{box-sizing:border-box} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1100px 520px at 80% -10%,#1b2a52 0,transparent 60%),radial-gradient(900px 480px at -10% 10%,#0b3b3a 0,transparent 55%),var(--bg);color:var(--text);line-height:1.55}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+  .logo{font-weight:800;font-size:22px;letter-spacing:.3px}.logo span{color:var(--accent)}
+  nav a{color:var(--muted);margin-left:22px;font-size:14px}
+  .btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06121f;border:0;padding:11px 18px;border-radius:999px;font-weight:700;cursor:pointer;font-size:14px}
+  .btn:disabled{opacity:.55;cursor:wait}.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .hero{padding:56px 0 30px;max-width:820px}
+  .eyebrow{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--accent);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;background:rgba(94,234,212,.06)}
+  h1{font-size:clamp(36px,6vw,62px);line-height:1.05;margin:18px 0 16px}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:18px;max-width:700px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:34px 0}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card h3{margin:0 0 8px;font-size:16.5px}.card p{margin:0;color:var(--muted);font-size:14.5px}
+  .stat{font-size:30px;font-weight:800}.statlabel{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;word-break:break-all}
+  section{padding:26px 0} h2{font-size:28px;margin:0 0 8px}.lead{color:var(--muted);max-width:760px}
+  table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--accent)}
+  .note{border-left:3px solid var(--warn);background:rgba(251,191,36,.06);padding:14px 16px;border-radius:0 12px 12px 0;color:#fde68a;font-size:14.5px}
+  .steps{counter-reset:step}.step{display:flex;gap:14px;margin:16px 0}.step b{flex:0 0 34px;height:34px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent)}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px;margin-top:30px}
+  #status{font-size:14px;color:var(--muted);margin-top:12px;min-height:20px}
+  @media(max-width:640px){nav{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Aegis<span>Q</span></div>
+    <nav>
+      <a href="#live">Live on QMS</a><a href="#how">How it works</a><a href="#pq">Post-quantum path</a><a href="#roadmap">90-day plan</a>
+      <a id="repoLink" href="#" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="btn" id="connectBtn">Connect wallet</button>
+  </header>
+
+  <div class="hero">
+    <span class="eyebrow">QMS Builder Cohort II · Testnet live</span>
+    <h1>AI agents get a key.<br>Not <em>your</em> key.</h1>
+    <p class="sub">AegisQ is a smart account for the agent era on QMS. Your agent receives a session key with a hard spend cap, a target allowlist, and an expiry — revocable in one transaction. Guardians recover the account if you lose your key. And when post-quantum signatures land, the account rotates its signer instead of migrating funds.</p>
+    <div class="cta">
+      <button class="btn" id="createBtn">Create my AegisQ account</button>
+      <a class="btn ghost" href="#live" style="display:inline-block">See it live on-chain</a>
+    </div>
+    <div id="status">Reading QMS Testnet (chain 19480)…</div>
+  </div>
+
+  <section id="live">
+    <h2>Live on QMS Testnet</h2>
+    <p class="lead">These numbers are read from the chain when this page loads — no backend, no cache. If the RPC is unreachable the page says so instead of inventing figures.</p>
+    <div class="grid">
+      <div class="card"><div class="stat" id="statAccounts">—</div><div class="statlabel">AegisQ accounts created</div></div>
+      <div class="card"><div class="stat" id="statExec">—</div><div class="statlabel">Demo account executions</div></div>
+      <div class="card"><div class="stat" id="statSessions">—</div><div class="statlabel">Active agent session keys</div></div>
+      <div class="card"><div class="stat" id="statBlock">—</div><div class="statlabel">QMS block height</div></div>
+    </div>
+    <div class="card">
+      <table>
+        <tr><th>Contract</th><th>Address</th><th>Signer scheme</th></tr>
+        <tr><td>AegisAccountFactory</td><td class="mono" id="addrFactory">deploying…</td><td rowspan="3" id="schemeCell">—</td></tr>
+        <tr><td>Demo AegisAccount</td><td class="mono" id="addrAccount">deploying…</td></tr>
+        <tr><td>DemoTarget</td><td class="mono" id="addrDemo">deploying…</td></tr>
+      </table>
+      <p style="color:var(--muted);font-size:14px;margin:14px 0 0">Demo proof: an agent session key (0.05 QMS cap, 7-day expiry, DemoTarget allowlist only) executed a real transaction through the account. <span id="demoTx"></span></p>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <div class="grid">
+      <div class="card"><h3>Session keys with policy</h3><p>Each agent key carries a cumulative spend cap, a target allowlist, a validity window, and instant revocation. A compromised agent can lose at most its remaining allowance — never the account.</p></div>
+      <div class="card"><h3>Guardian recovery</h3><p>Guardians you choose can rotate ownership after a threshold of approvals and a 48-hour timelock. You can cancel any recovery while you still hold your key.</p></div>
+      <div class="card"><h3>Full audit trail</h3><p>Every execution, session-key change, recovery step, and signer rotation emits an event. Owners and indexers can reconstruct exactly what an agent did and under which policy.</p></div>
+      <div class="card"><h3>EIP-1271 + counterfactual</h3><p>Accounts are CREATE2-deployed from a factory, so the address is stable before deployment and survives signer rotations. Contract-signature checks work through EIP-1271.</p></div>
+    </div>
+    <div class="steps">
+      <div class="step"><b>1</b><div><strong>Create</strong> — connect a wallet on QMS Testnet and deploy your account from the factory.</div></div>
+      <div class="step"><b>2</b><div><strong>Delegate</strong> — issue your agent a session key: cap, allowlist, expiry.</div></div>
+      <div class="step"><b>3</b><div><strong>Supervise</strong> — watch the audit trail, top up or revoke in one transaction.</div></div>
+    </div>
+  </section>
+
+  <section id="pq">
+    <h2>The post-quantum path, honestly</h2>
+    <p class="lead">QMS is building quantum-resistant finality. Wallets and accounts must eventually follow. AegisQ isolates signature verification behind a pluggable <span class="mono">ISignerVerifier</span> interface: today it ships an ECDSA verifier; tomorrow the owner rotates the account to an ML-DSA or Falcon verifier in one transaction — same address, same assets, same agent policies.</p>
+    <div class="note"><strong>What is live today:</strong> session-key policy enforcement, guardian recovery, audit events, EIP-1271, and the signer-rotation mechanism, all deployed and tested on QMS Testnet. <strong>What is not claimed:</strong> post-quantum signatures themselves. No audited PQ verifier exists in this repo yet — building one with the QMS team is a core Cohort II goal.</div>
+  </section>
+
+  <section id="roadmap">
+    <h2>90-day plan</h2>
+    <table>
+      <tr><th>Window</th><th>Ship</th></tr>
+      <tr><td>Days 1–30</td><td>ERC-4337 EntryPoint integration on QMS Testnet, paymaster for agent gas, session-key manager UI, public SDK (TypeScript) with policy templates for common agent tasks.</td></tr>
+      <tr><td>Days 31–60</td><td>ML-DSA verifier prototype with QMS engineers, gas benchmarks vs ECDSA, hybrid ECDSA+PQ validation mode, external security review of the account core.</td></tr>
+      <tr><td>Days 61–90</td><td>Mainnet-ready release candidate, migration rehearsal (ECDSA → hybrid → PQ), agent-framework integrations, builder showcase demo with real agent users.</td></tr>
+    </table>
+  </section>
+
+  <footer>
+    Built by <a href="https://x.com/NandaBoy21" target="_blank" rel="noopener">@NandaBoy21</a> ·
+    <a href="https://github.com/Abdududu" target="_blank" rel="noopener">github.com/Abdududu</a> ·
+    QMS Testnet chain 19480 · Testnet only, tokens have no monetary value.
+  </footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+const CFG = window.AEGISQ_CONFIG || {};
+const RPC = CFG.rpc || "https://rpc.testnet.qms.finance";
+const EXPLORER = CFG.explorer || "https://testnet.qmsscan.io";
+const SEL = {accountCount:"0xe4af29fc",executionCount:"0xa17ecef3",sessionKeyCount:"0x2e2ccde7",signerScheme:"0xf2b32fbf",createAccount:"0x1cbd884b"};
+const $ = id => document.getElementById(id);
+const short = a => a ? a.slice(0,10)+"…"+a.slice(-6) : "—";
+const link = (path,label) => `<a href="${EXPLORER}${path}" target="_blank" rel="noopener">${label}</a>`;
+
+async function rpc(method, params){
+  const res = await fetch(RPC,{method:"POST",headers:{"content-type":"application/json"},
+    body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});
+  const json = await res.json();
+  if(json.error) throw new Error(json.error.message||"RPC error");
+  return json.result;
+}
+const callUint = async (to,data) => Number(BigInt(await rpc("eth_call",[{to,data},"latest"])));
+function decodeString(hex){
+  const bytes = hex.slice(2); const len = Number(BigInt("0x"+bytes.slice(64,128)));
+  let out=""; for(let i=0;i<len;i++) out += String.fromCharCode(parseInt(bytes.slice(128+i*2,130+i*2),16));
+  return out;
+}
+
+async function loadLive(){
+  const c = CFG.contracts||{};
+  if(CFG.repo) $("repoLink").href = CFG.repo;
+  if(!c.AegisAccountFactory){ $("status").textContent="Contracts deploying — live addresses will appear here."; return; }
+  $("addrFactory").innerHTML = link("/address/"+c.AegisAccountFactory, short(c.AegisAccountFactory));
+  $("addrAccount").innerHTML = link("/address/"+c.DemoAegisAccount, short(c.DemoAegisAccount));
+  $("addrDemo").innerHTML = link("/address/"+c.DemoTarget, short(c.DemoTarget));
+  if(CFG.transactions && CFG.transactions.agentExecute)
+    $("demoTx").innerHTML = link("/tx/"+CFG.transactions.agentExecute,"View the agent execution ↗");
+  try{
+    const [accounts, execs, sessions, block, scheme] = await Promise.all([
+      callUint(c.AegisAccountFactory, SEL.accountCount),
+      callUint(c.DemoAegisAccount, SEL.executionCount),
+      callUint(c.DemoAegisAccount, SEL.sessionKeyCount),
+      rpc("eth_blockNumber",[]).then(h=>Number(BigInt(h))),
+      rpc("eth_call",[{to:c.DemoAegisAccount,data:SEL.signerScheme},"latest"]).then(decodeString)
+    ]);
+    $("statAccounts").textContent = accounts;
+    $("statExec").textContent = execs;
+    $("statSessions").textContent = sessions;
+    $("statBlock").textContent = block.toLocaleString("en-US");
+    $("schemeCell").innerHTML = `<span class="pill">${scheme} today</span><br><span style="color:var(--muted);font-size:13px">rotatable to a PQ verifier</span>`;
+    $("status").textContent = "Live data loaded from QMS Testnet.";
+  }catch(e){
+    $("status").textContent = "Could not reach QMS RPC right now ("+e.message+"). Contract links above still work on the explorer.";
+  }
+}
+
+let walletAddress = null;
+async function connect(){
+  if(!window.ethereum){ $("status").textContent="No injected wallet found. Install MetaMask/OKX/Rabby, add QMS Testnet (chain 19480), and claim test QMS from the faucet."; return null; }
+  const accounts = await window.ethereum.request({method:"eth_requestAccounts"});
+  walletAddress = accounts[0];
+  try{
+    await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x4c18"}]});
+  }catch(e){
+    if(e.code===4902) await window.ethereum.request({method:"wallet_addEthereumChain",params:[{
+      chainId:"0x4c18",chainName:"QMS Testnet",nativeCurrency:{name:"QMS",symbol:"QMS",decimals:18},
+      rpcUrls:[RPC],blockExplorerUrls:[EXPLORER]}]});
+    else throw e;
+  }
+  $("connectBtn").textContent = short(walletAddress);
+  $("status").textContent = "Connected "+short(walletAddress)+" on QMS Testnet.";
+  return walletAddress;
+}
+const pad = h => h.replace(/^0x/,"").padStart(64,"0");
+async function createAccount(){
+  const btn = $("createBtn"); btn.disabled = true;
+  try{
+    const me = walletAddress || await connect();
+    if(!me) return;
+    const c = CFG.contracts||{};
+    if(!c.AegisAccountFactory) throw new Error("Factory not deployed yet.");
+    // createAccount(owner, guardians=[], threshold=0, verifier, salt)
+    const salt = pad(BigInt(Date.now()).toString(16));
+    const data = SEL.createAccount + pad(me) + pad("a0") + pad("0") + pad(c.ECDSAVerifier) + salt + pad("0");
+    $("status").textContent = "Confirm the deployment in your wallet…";
+    const tx = await window.ethereum.request({method:"eth_sendTransaction",
+      params:[{from:me,to:c.AegisAccountFactory,data}]});
+    $("status").innerHTML = "Account creation sent: " + link("/tx/"+tx, short(tx));
+  }catch(e){ $("status").textContent = "Create failed: "+(e.message||e); }
+  finally{ btn.disabled = false; }
+}
+$("connectBtn").onclick = () => connect().catch(e=>$("status").textContent="Connect failed: "+e.message);
+$("createBtn").onclick = createAccount;
+loadLive();
+</script>
+</body>
+</html>
