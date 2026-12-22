@@ -14,7 +14,7 @@ same address, same assets, same agent policies.
 
 > **Honest scope.** Live today: session-key policy enforcement, guardian
 > recovery, audit events, EIP-1271, CREATE2 counterfactual addresses, and the
-> signer-rotation mechanism — 15/15 Foundry tests passing and a full local deployment rehearsal completed; QMS Testnet deployment addresses are recorded below once live.
+> signer-rotation mechanism — 15/15 Foundry tests passing and deployed live on QMS Testnet (chain 19480) on 22 Dec 2026, with a full on-chain demo executed by an agent session key within its policy.
 > **Not claimed:** post-quantum signatures themselves. The shipped verifier
 > is ECDSA-secp256k1. Building and benchmarking an audited PQ verifier with
 > the QMS team is a core goal of the Cohort II plan below.
@@ -23,10 +23,10 @@ same address, same assets, same agent policies.
 
 | Contract | Address |
 | --- | --- |
-| AegisAccountFactory | _see `deployments/qms-testnet.json`_ |
-| ECDSAVerifier | _see `deployments/qms-testnet.json`_ |
-| Demo AegisAccount | _see `deployments/qms-testnet.json`_ |
-| DemoTarget | _see `deployments/qms-testnet.json`_ |
+| AegisAccountFactory | [`0x24f4FfcCE7cf05e48EC269388c3C9466b730742b`](https://testnet.qmsscan.io/address/0x24f4FfcCE7cf05e48EC269388c3C9466b730742b) |
+| ECDSAVerifier | [`0xCCe7615D391b45096D005D6d9390933c0A4D8945`](https://testnet.qmsscan.io/address/0xCCe7615D391b45096D005D6d9390933c0A4D8945) |
+| Demo AegisAccount | [`0x5c4A86E7e0B4a2D0A4b21b8B46332F75c8523E54`](https://testnet.qmsscan.io/address/0x5c4A86E7e0B4a2D0A4b21b8B46332F75c8523E54) |
+| DemoTarget | [`0xe72E8161f4B219eda9B5256C75f6d12571d7EDbA`](https://testnet.qmsscan.io/address/0xe72E8161f4B219eda9B5256C75f6d12571d7EDbA) |
 
 - RPC: `https://rpc.testnet.qms.finance`
 - Explorer: https://testnet.qmsscan.io
@@ -37,8 +37,11 @@ same address, same assets, same agent policies.
 
 ### On-chain demo proof
 
-The deployment script performs the full story on testnet and records every
-transaction hash in `deployments/qms-testnet.json`:
+The deployment script performed the full story on testnet on 22 Dec 2026
+(blocks 193636–193648) and recorded every transaction hash in
+`deployments/qms-testnet.json`. Agent execution proof:
+[`0xf87b1cce1e1289529121cdd04a92f19559549aabf3ea050bd969d5174ea49480`](https://testnet.qmsscan.io/tx/0xf87b1cce1e1289529121cdd04a92f19559549aabf3ea050bd969d5174ea49480) —
+remaining allowance exactly 0.04 QMS after the 0.01 QMS agent call:
 
 1. Deploy verifier, factory, and demo target.
 2. Create a demo AegisAccount (owner + 2 guardians, threshold 2) via CREATE2.
